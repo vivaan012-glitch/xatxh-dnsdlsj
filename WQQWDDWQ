@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Catch the Dot</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background-color: #f0f8ff;
+    }
+    #gameArea {
+      width: 400px;
+      height: 400px;
+      border: 3px solid black;
+      margin: auto;
+      position: relative;
+      background-color: white;
+    }
+    #dot {
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎯 Catch the Dot</h1>
+<p>Score: <span id="score">0</span></p>
+
+<div id="gameArea">
+  <div id="dot"></div>
+</div>
+
+<script>
+  const dot = document.getElementById("dot");
+  const gameArea = document.getElementById("gameArea");
+  const scoreDisplay = document.getElementById("score");
+
+  let score = 0;
+
+  function moveDot() {
+    const x = Math.random() * (gameArea.clientWidth - 30);
+    const y = Math.random() * (gameArea.clientHeight - 30);
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+  }
+
+  dot.onclick = function () {
+    score++;
+    scoreDisplay.innerText = score;
+    moveDot();
+  };
+
+  moveDot();
+</script>
+
+</body>
+</html>
